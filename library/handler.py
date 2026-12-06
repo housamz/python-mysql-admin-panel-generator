@@ -10,7 +10,7 @@ def fetch_all(mysql, table_name):
 
 def fetch_one(mysql, table_name, column, value):
 	cursor = mysql.connect().cursor()
-	cursor.execute("SELECT * FROM " + table_name + " WHERE " + column + " = '" + str(value) + "'")
+	cursor.execute("SELECT * FROM " + table_name + " WHERE " + column + " = %s", (str(value),))
 	data = cursor.fetchone()
 	if data is None:
 		return "Problem!"
